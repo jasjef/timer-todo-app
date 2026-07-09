@@ -3,40 +3,86 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>타이머 & 할일목록</title>
+<title>Focus — 타이머 & 할일목록</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="app">
-    <section class="card timer-card">
-      <h2>⏱ 타이머</h2>
-      <div class="timer-inputs">
-        <div class="input-group">
-          <label for="minutes">분</label>
-          <input type="number" id="minutes" min="0" max="99" value="0">
-        </div>
-        <div class="input-group">
-          <label for="seconds">초</label>
-          <input type="number" id="seconds" min="0" max="59" value="10">
-        </div>
-      </div>
-      <div class="timer-display" id="timerDisplay">00:10</div>
-      <div class="timer-buttons">
-        <button id="startBtn">시작</button>
-        <button id="stopBtn">정지</button>
-        <button id="resetBtn">리셋</button>
-      </div>
-    </section>
+    <header class="app-header">
+      <h1>Focus<span>.</span></h1>
+      <p>타이머와 할 일을 한 곳에서</p>
+    </header>
 
-    <section class="card todo-card">
-      <h2>✅ 할일목록</h2>
-      <div class="todo-input-row">
-        <input type="text" id="todoInput" placeholder="할 일을 입력하세요">
-        <button id="addTodoBtn">추가</button>
-      </div>
-      <ul id="todoList"></ul>
-    </section>
+    <div class="grid">
+      <section class="card timer-card">
+        <div class="tabs">
+          <button class="tab active" data-mode="custom">일반 타이머</button>
+          <button class="tab" data-mode="pomodoro">뽀모도로</button>
+        </div>
+
+        <div class="mode-panel" id="customPanel">
+          <div class="timer-inputs">
+            <div class="input-group">
+              <label for="minutes">분</label>
+              <input type="number" id="minutes" min="0" max="99" value="0">
+            </div>
+            <div class="input-group">
+              <label for="seconds">초</label>
+              <input type="number" id="seconds" min="0" max="59" value="10">
+            </div>
+          </div>
+        </div>
+
+        <div class="mode-panel hidden" id="pomodoroPanel">
+          <div class="pomodoro-phase" id="pomodoroPhase">집중 시간</div>
+          <div class="pomodoro-settings">
+            <div class="input-group">
+              <label for="workMinutes">집중(분)</label>
+              <input type="number" id="workMinutes" min="1" max="90" value="25">
+            </div>
+            <div class="input-group">
+              <label for="breakMinutes">휴식(분)</label>
+              <input type="number" id="breakMinutes" min="1" max="30" value="5">
+            </div>
+            <div class="input-group">
+              <label for="longBreakMinutes">긴 휴식(분)</label>
+              <input type="number" id="longBreakMinutes" min="1" max="60" value="15">
+            </div>
+          </div>
+          <div class="pomodoro-cycles" id="pomodoroCycles">완료한 뽀모도로 0 / 4</div>
+        </div>
+
+        <div class="timer-ring-wrap">
+          <svg class="timer-ring" viewBox="0 0 220 220">
+            <circle class="ring-bg" cx="110" cy="110" r="100"></circle>
+            <circle class="ring-progress" id="ringProgress" cx="110" cy="110" r="100"></circle>
+          </svg>
+          <div class="timer-display" id="timerDisplay">00:10</div>
+        </div>
+
+        <div class="timer-buttons">
+          <button id="startBtn" class="btn-primary">시작</button>
+          <button id="stopBtn" class="btn-secondary">정지</button>
+          <button id="resetBtn" class="btn-ghost">리셋</button>
+        </div>
+      </section>
+
+      <section class="card todo-card">
+        <h2>할 일 목록</h2>
+        <div class="todo-input-row">
+          <input type="text" id="todoInput" placeholder="할 일을 입력하고 Enter">
+          <button id="addTodoBtn" class="btn-primary">추가</button>
+        </div>
+        <div class="todo-meta" id="todoMeta">0개 남음</div>
+        <ul id="todoList"></ul>
+      </section>
+    </div>
   </div>
+
+  <div class="toast" id="toast"></div>
 
   <script src="script.js"></script>
 </body>

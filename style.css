@@ -2,41 +2,120 @@
   box-sizing: border-box;
 }
 
+:root {
+  --accent: #6366f1;
+  --accent-dark: #4f46e5;
+  --focus: #ef4444;
+  --focus-dark: #dc2626;
+  --break: #10b981;
+  --break-dark: #059669;
+  --bg-1: #eef1fb;
+  --bg-2: #fdf2f8;
+  --ink: #1f2333;
+  --muted: #7a8095;
+  --card: #ffffff;
+  --ring-color: var(--accent);
+}
+
 body {
   margin: 0;
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #6a11cb, #2575fc);
-  font-family: "Segoe UI", sans-serif;
-  padding: 20px;
+  background: linear-gradient(135deg, var(--bg-1), var(--bg-2));
+  font-family: "Inter", "Segoe UI", sans-serif;
+  color: var(--ink);
+  padding: 32px 20px;
 }
 
 .app {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-  max-width: 800px;
   width: 100%;
+  max-width: 920px;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.app-header h1 {
+  font-size: 34px;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+.app-header h1 span {
+  color: var(--accent);
+}
+
+.app-header p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 20px;
+}
+
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .card {
-  background: #fff;
-  border-radius: 12px;
-  padding: 24px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-  flex: 1;
-  min-width: 280px;
+  background: var(--card);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 20px 40px rgba(31, 35, 51, 0.08);
 }
 
 h2 {
-  margin-top: 0;
-  color: #333;
+  margin: 0 0 16px;
+  font-size: 18px;
+  font-weight: 700;
 }
 
-/* Timer */
-.timer-inputs {
+/* Tabs */
+.tabs {
+  display: flex;
+  background: #f1f2f8;
+  border-radius: 999px;
+  padding: 4px;
+  margin-bottom: 20px;
+}
+
+.tab {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 10px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tab.active {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 4px 10px rgba(31, 35, 51, 0.1);
+}
+
+.mode-panel.hidden {
+  display: none;
+}
+
+/* Timer inputs */
+.timer-inputs,
+.pomodoro-settings {
   display: flex;
   gap: 12px;
   margin-bottom: 16px;
@@ -49,25 +128,82 @@ h2 {
 }
 
 .input-group label {
-  font-size: 13px;
-  color: #666;
-  margin-bottom: 4px;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 6px;
+  font-weight: 600;
 }
 
 .input-group input {
-  padding: 8px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  font-size: 16px;
+  padding: 10px;
+  border: 1.5px solid #e5e7f0;
+  border-radius: 10px;
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.input-group input:focus {
+  border-color: var(--accent);
+}
+
+.pomodoro-phase {
+  text-align: center;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--focus);
+  letter-spacing: 0.3px;
+  margin-bottom: 14px;
+}
+
+.pomodoro-cycles {
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+/* Ring */
+.timer-ring-wrap {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  margin: 12px auto 20px;
+}
+
+.timer-ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring-bg {
+  fill: none;
+  stroke: #eef0f8;
+  stroke-width: 12;
+}
+
+.ring-progress {
+  fill: none;
+  stroke: var(--ring-color);
+  stroke-width: 12;
+  stroke-linecap: round;
+  stroke-dasharray: 628.32;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1s linear, stroke 0.3s ease;
 }
 
 .timer-display {
-  text-align: center;
-  font-size: 48px;
-  font-weight: bold;
-  color: #2575fc;
-  margin: 20px 0;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44px;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
+  color: var(--ink);
 }
 
 .timer-buttons {
@@ -79,81 +215,157 @@ h2 {
 button {
   cursor: pointer;
   border: none;
-  border-radius: 6px;
-  padding: 10px 16px;
+  border-radius: 10px;
+  padding: 11px 20px;
   font-size: 14px;
-  background: #2575fc;
+  font-weight: 600;
+  font-family: inherit;
+  transition: transform 0.1s ease, background 0.2s ease, opacity 0.2s ease;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+.btn-primary {
+  background: var(--accent);
   color: #fff;
-  transition: background 0.2s;
 }
 
-button:hover {
-  background: #1a5bd1;
+.btn-primary:hover {
+  background: var(--accent-dark);
 }
 
-#stopBtn {
-  background: #e74c3c;
+.btn-secondary {
+  background: #fee2e2;
+  color: var(--focus-dark);
 }
 
-#stopBtn:hover {
-  background: #c0392b;
+.btn-secondary:hover {
+  background: #fecaca;
 }
 
-#resetBtn {
-  background: #7f8c8d;
+.btn-ghost {
+  background: #f1f2f8;
+  color: var(--muted);
 }
 
-#resetBtn:hover {
-  background: #666;
+.btn-ghost:hover {
+  background: #e5e7f0;
 }
 
 /* Todo */
 .todo-input-row {
   display: flex;
   gap: 8px;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 
 .todo-input-row input {
   flex: 1;
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  font-size: 15px;
+  padding: 11px 14px;
+  border: 1.5px solid #e5e7f0;
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.todo-input-row input:focus {
+  border-color: var(--accent);
+}
+
+.todo-meta {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 10px;
+  font-weight: 600;
 }
 
 #todoList {
   list-style: none;
   padding: 0;
   margin: 0;
-  max-height: 300px;
+  max-height: 340px;
   overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#todoList:empty::after {
+  content: "할 일이 없습니다. 새로운 목표를 추가해보세요!";
+  display: block;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  padding: 24px 0;
 }
 
 #todoList li {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 10px;
-  border-bottom: 1px solid #eee;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f8f9fd;
+  transition: background 0.15s ease;
+}
+
+#todoList li:hover {
+  background: #f1f2f8;
+}
+
+#todoList li input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  cursor: pointer;
+  flex-shrink: 0;
 }
 
 #todoList li span {
   flex: 1;
   word-break: break-word;
+  font-size: 14px;
 }
 
 #todoList li.completed span {
   text-decoration: line-through;
-  color: #aaa;
+  color: #b5b9c9;
 }
 
 #todoList li button {
-  background: #e74c3c;
-  padding: 6px 10px;
+  background: transparent;
+  color: var(--muted);
+  padding: 4px 10px;
   font-size: 12px;
 }
 
 #todoList li button:hover {
-  background: #c0392b;
+  color: var(--focus-dark);
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--ink);
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
 }
