@@ -175,35 +175,42 @@ h2 {
 .timer-ring {
   width: 100%;
   height: 100%;
-  transform: rotate(-90deg);
 }
 
-.ring-bg {
-  fill: none;
-  stroke: #eef0f8;
-  stroke-width: 12;
+.clock-case {
+  fill: #e0342a;
+  filter: drop-shadow(0 12px 20px rgba(224, 52, 42, 0.35));
 }
 
-.ring-progress {
-  fill: none;
-  stroke: var(--ring-color);
-  stroke-width: 12;
-  stroke-linecap: round;
-  stroke-dasharray: 628.32;
-  stroke-dashoffset: 0;
-  transition: stroke-dashoffset 1s linear, stroke 0.3s ease;
+.clock-face {
+  fill: #ffffff;
+  stroke: #e7e7ef;
+  stroke-width: 2;
+}
+
+.clock-wedge {
+  fill: var(--ring-color);
+  opacity: 0.9;
+  transition: d 0.6s ease, fill 0.3s ease;
+}
+
+.clock-knob-outer {
+  fill: #ffffff;
+  stroke: #d5d5e0;
+  stroke-width: 2;
+}
+
+.clock-knob-inner {
+  fill: #d8dae4;
 }
 
 .timer-display {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 44px;
+  text-align: center;
+  font-size: 32px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   color: var(--ink);
+  margin: 14px 0 20px;
 }
 
 .timer-buttons {

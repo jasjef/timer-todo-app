@@ -19,8 +19,63 @@ const stopBtn = document.getElementById("stopBtn");
 const resetBtn = document.getElementById("resetBtn");
 const toast = document.getElementById("toast");
 
-const RING_CIRCUMFERENCE = 628.32;
+const CLOCK_CX = 130;
+const CLOCK_CY = 130;
+const WEDGE_RADIUS = 100;
 const CYCLES_BEFORE_LONG_BREAK = 4;
+
+function polarPoint(cx, cy, r, angleDeg) {
+  const rad = (angleDeg * Math.PI) / 180;
+  return { x: cx + r * Math.sin(rad), y: cy - r * Math.cos(rad) };
+}
+
+function wedgePathD(sweepDeg) {
+  const sweep = Math.max(0.001, Math.min(359.999, sweepDeg));
+  const start = polarPoint(CLOCK_CX, CLOCK_CY, WEDGE_RADIUS, 0);
+  const end = polarPoint(CLOCK_CX, CLOCK_CY, WEDGE_RADIUS, sweep);
+  const largeArc = sweep > 180 ? 1 : 0;
+  return `M ${CLOCK_CX} ${CLOCK_CY} L ${start.x} ${start.y} A ${WEDGE_RADIUS} ${WEDGE_RADIUS} 0 ${largeArc} 1 ${end.x} ${end.y} Z`;
+}
+
+function buildClockFace() {
+  const svgNS = "http://www.w3.org/2000/svg";
+  const group = document.getElementById("clockFace");
+
+  for (let i = 0; i < 60; i++) {
+    const angle = i * 6;
+    const isMajor = i % 5 === 0;
+    const outerR = 100;
+    const innerR = isMajor ? 86 : 92;
+    const p1 = polarPoint(CLOCK_CX, CLOCK_CY, outerR, angle);
+    const p2 = polarPoint(CLOCK_CX, CLOCK_CY, innerR, angle);
+
+    const line = document.createElementNS(svgNS, "line");
+    line.setAttribute("x1", p1.x);
+    line.setAttribute("y1", p1.y);
+    line.setAttribute("x2", p2.x);
+    line.setAttribute("y2", p2.y);
+    line.setAttribute("stroke", isMajor ? "#2b2b3a" : "#c7c9d6");
+    line.setAttribute("stroke-width", isMajor ? 3 : 1.5);
+    line.setAttribute("stroke-linecap", "round");
+    group.appendChild(line);
+
+    if (isMajor) {
+      const numPos = polarPoint(CLOCK_CX, CLOCK_CY, 72, angle);
+      const text = document.createElementNS(svgNS, "text");
+      text.setAttribute("x", numPos.x);
+      text.setAttribute("y", numPos.y);
+      text.setAttribute("text-anchor", "middle");
+      text.setAttribute("dominant-baseline", "middle");
+      text.setAttribute("font-size", "15");
+      text.setAttribute("font-weight", "700");
+      text.setAttribute("fill", "#2b2b3a");
+      text.textContent = String(i);
+      group.appendChild(text);
+    }
+  }
+}
+
+buildClockFace();
 
 let mode = "custom"; // "custom" | "pomodoro"
 let intervalId = null;
@@ -112,7 +167,7 @@ function updateDisplay() {
   timerDisplay.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 
   const ratio = totalSeconds > 0 ? remainingSeconds / totalSeconds : 0;
-  ringProgress.style.strokeDashoffset = RING_CIRCUMFERENCE * (1 - ratio);
+  ringProgress.setAttribute("d", wedgePathD(ratio * 360));
 }
 
 function startTimer() {
