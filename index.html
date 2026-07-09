@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>타이머 & 할일목록</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <section class="card timer-card">
+      <h2>⏱ 타이머</h2>
+      <div class="timer-inputs">
+        <div class="input-group">
+          <label for="minutes">분</label>
+          <input type="number" id="minutes" min="0" max="99" value="0">
+        </div>
+        <div class="input-group">
+          <label for="seconds">초</label>
+          <input type="number" id="seconds" min="0" max="59" value="10">
+        </div>
+      </div>
+      <div class="timer-display" id="timerDisplay">00:10</div>
+      <div class="timer-buttons">
+        <button id="startBtn">시작</button>
+        <button id="stopBtn">정지</button>
+        <button id="resetBtn">리셋</button>
+      </div>
+    </section>
+
+    <section class="card todo-card">
+      <h2>✅ 할일목록</h2>
+      <div class="todo-input-row">
+        <input type="text" id="todoInput" placeholder="할 일을 입력하세요">
+        <button id="addTodoBtn">추가</button>
+      </div>
+      <ul id="todoList"></ul>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
